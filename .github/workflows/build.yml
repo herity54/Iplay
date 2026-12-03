@@ -19,6 +19,18 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Download libmpv.so
+        run: |
+          mkdir -p app/src/main/jniLibs/arm64-v8a
+          mkdir -p app/src/main/cpp/include/mpv
+          # دانلود آخرین نسخه libmpv از mpv-android
+          curl -L -o libmpv.zip https://github.com/mpv-android/mpv-android/releases/download/v2024-10-26/mpv-aarch64-v8a.zip
+          unzip -o libmpv.zip -d /tmp/mpv
+          find /tmp/mpv -name "libmpv.so" -exec cp {} app/src/main/jniLibs/arm64-v8a/libmpv.so \;
+          find /tmp/mpv -name "client.h" -exec cp {} app/src/main/cpp/include/mpv/client.h \;
+          ls -lh app/src/main/jniLibs/arm64-v8a/
+          ls -lh app/src/main/cpp/include/mpv/
+
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
