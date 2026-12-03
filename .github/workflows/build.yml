@@ -25,12 +25,14 @@ jobs:
           mkdir -p app/src/main/cpp/include/mpv
           curl -L -o mpv.tar.gz https://github.com/jaysonsantos/mpv-builds/releases/download/android-aarch64-mpv-0.41.0/android-aarch64.tar.gz
           tar -xzf mpv.tar.gz
-          echo "=== files ==="
-          find . -maxdepth 4 -type f | head -n 100
           find . -name "libmpv.so" -exec cp {} app/src/main/jniLibs/arm64-v8a/libmpv.so \;
-          find . -name "client.h" -exec cp {} app/src/main/cpp/include/mpv/client.h \;
+          # دانلود مستقیم هدر از خود mpv
+          curl -L -o app/src/main/cpp/include/mpv/client.h https://raw.githubusercontent.com/mpv-player/mpv/master/libmpv/client.h
+          curl -L -o app/src/main/cpp/include/mpv/render.h https://raw.githubusercontent.com/mpv-player/mpv/master/libmpv/render.h
+          curl -L -o app/src/main/cpp/include/mpv/stream_cb.h https://raw.githubusercontent.com/mpv-player/mpv/master/libmpv/stream_cb.h
           ls -lh app/src/main/jniLibs/arm64-v8a/
           ls -lh app/src/main/cpp/include/mpv/
+          head -n 5 app/src/main/cpp/include/mpv/client.h
 
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
